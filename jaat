@@ -1,0 +1,33 @@
+;Question 1
+
+(struct holidaymaker (name id flights hotel upgrade) #:mutable #:transparent)
+
+;Question 2
+(define h1 (holidaymaker "Tom Fields" 1234 350 800 #t))
+(define h2 (holidaymaker "John" 1235 500 900 #f))
+(define h3 (holidaymaker "Sam" 1236 600 1000 #t))
+(define h4 (holidaymaker "Alex" 1237 400 700 #f))
+(define h5 (holidaymaker "Harry" 1238 800 1200 #t))
+
+(holidaymaker-name h1)
+(holidaymaker-id h1)
+(holidaymaker-flights h1)
+(holidaymaker-hotel h1)
+
+;Question3
+
+(define (update h)
+  (cond
+    [(holidaymaker-upgrade h)
+     (set-holidaymaker-flights!
+      h
+      (+ (holidaymaker-flights h)
+         (* (holidaymaker-flights h) 0.25)))]
+    [else
+     (displayln "No upgrade")]))
+
+(update h1)
+(holidaymaker-flights h1)
+
+(update h2)
+(holidaymaker-flights h2)
